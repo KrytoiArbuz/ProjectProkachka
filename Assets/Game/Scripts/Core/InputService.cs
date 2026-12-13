@@ -35,12 +35,23 @@ namespace  Game.Core
             _input.Player.Jump.started += OnJump;
             _input.Player.Size.started += OnSize;
             _input.Player.Size.canceled += OnSize;
+            _input.Player.Use.started += OnUse;
+            _input.Player.Use.canceled += OnUse;
             _input.Player.Look.performed += OnLook;
         }
     
         private void OnLook(InputAction.CallbackContext obj)
         {
             LookPerformed?.Invoke(obj.ReadValue<Vector2>());
+        }
+        private void OnUse(InputAction.CallbackContext context)
+        {
+            _isUsing = context.ReadValueAsButton();
+
+            if (_isUsing)
+                UseStarted?.Invoke();
+            else
+                UseStopped?.Invoke();
         }
     
         private void OnSize(InputAction.CallbackContext context)
@@ -66,6 +77,8 @@ namespace  Game.Core
             _input.Player.Jump.started -= OnJump;
             _input.Player.Size.started -= OnSize;
             _input.Player.Size.canceled -= OnSize;
+            _input.Player.Use.started -= OnUse;
+            _input.Player.Use.canceled -= OnUse;
             _input.Player.Look.performed -= OnLook;
     
             _input.Disable();
